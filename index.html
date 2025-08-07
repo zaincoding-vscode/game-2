@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: "Poppins",sans-serif;
+            background: #343a40;
+            cursor: none;
+        }
+        h1{
+            font-size: 10em;
+            color: rgb(0,0,0,0.25);
+        }
+        .soap{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%) scale(0.5) rotate(335deg);
+            z-index: 2;
+            pointer-events: none;
+            }
+            i{
+                position: absolute;
+                width: 60px;
+                height: 40px;
+                background:transparent ;
+                border-radius: 50%;
+                box-shadow: inset 0 0 10px rgb(255,255,255,0.5);
+                animation: animate 2s ease-in forwards;
+            }
+            @keyframes animate {
+                0%{
+                    transform: translate(0,0);
+                }
+                100%{
+                    transform: translate(var(--x),var(--y));
+                }
+            }
+            @media screen and (max-width: 600px) {
+                h1{
+                    font-size: 3em;
+                }
+            }
+            i::before{
+                content: '';
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                background: radial-gradient(#fff, transparent);
+                transform: scale(0.25) translate(-70%,70%);
+            }
+    </style>
+</head>
+<body>
+    <h1>BUBBLES</h1>
+    <img src="soap.jpeg" class="soap">
+</body>
+<script>
+    document.addEventListener('mousemove', () =>{
+        let soap = document.querySelector('.soap');
+        soap.style.left =(event.pageX) +'px';
+        soap.style.top =(event.pageY) +'px';
+
+        let  i = document.createElement('i');
+        i.style.left =(event.pageX) +'px';
+        i.style.top =(event.pageY) +'px';
+        i.style.setProperty('--x',getRandomPostion());
+        i.style.setProperty('--y',getRandomPostion());
+
+        function getRandomPostion() {
+            return `${Math.random() * 400 - 200}px`
+        }
+
+        document.body.appendChild(i);
+        setTimeout(() => {
+            document.body.removeChild(i)
+        }, 2000);
+    })
+</script>
+</html>
